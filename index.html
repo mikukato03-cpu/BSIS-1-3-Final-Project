@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hopewell Clinic | Queue System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ CUSTOMER INTERFACE (everyone sees this first) ============ -->
+  <div id="customer-view">
+    <header class="topbar">
+      <a class="brand" href="#home">
+        <span class="brand-mark">+</span>
+        <span><strong>Hopewell Clinic</strong><small>Patient Queue System</small></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span class="bars"></span>
+      </button>
+      <nav id="main-nav">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#get-queue">Get a Number</a>
+        <a href="#check-status">Check Status</a>
+        <a href="#help">Help &amp; About</a>
+        <button class="small-button" id="admin-link" type="button">Admin Login</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME: system name, purpose, and live queue status -->
+      <section class="welcome" id="home">
+        <div>
+          <h1>Your health matters.<br><span>Your time matters, too.</span></h1>
+          <p class="intro">Request a queue number, then watch the queue status. Choose a service, get a number, and check your progress.</p>
+          <a class="primary-link" href="#get-queue">Get a Queue Number</a>
+        </div>
+        <aside class="welcome-card">
+          <p class="card-label">NOW SERVING</p>
+          <strong id="now-serving">—</strong>
+          <p class="card-label">PATIENTS WAITING</p>
+          <strong id="waiting-count">0</strong>
+        </aside>
+      </section>
+
+      <!-- SERVICES: the cards are made by script.js -->
+      <section class="section" id="services">
+        <h2 id="services-title">Clinic services</h2>
+        <p>Pick a service to start your queue request.</p>
+        <ul class="service-grid" id="service-list"></ul>
+      </section>
+
+      <!-- FORM and CONFIRMATION -->
+      <section class="section" id="get-queue">
+        <h2>Get your queue number</h2>
+        <p>Enter your details to join the queue. Use fictional information only.</p>
+        <form class="box" id="queue-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="patient-name">Patient name <span class="req">*</span></label>
+              <input id="patient-name" type="text" placeholder="e.g. Hatsune Inku" maxlength="60">
+              <p class="field-error" id="err-name"></p>
+            </div>
+            <div class="field">
+              <label for="patient-age">Age <span class="req">*</span></label>
+              <input id="patient-age" type="number" placeholder="1 to 120">
+              <p class="field-error" id="err-age"></p>
+            </div>
+            <div class="field">
+              <label for="patient-service">Clinic service <span class="req">*</span></label>
+              <select id="patient-service">
+                <option value="">Choose a service</option>
+              </select>
+              <p class="field-error" id="err-service"></p>
+            </div>
+          </div>
+          <button class="primary-button" type="submit">Join the Queue</button>
+          <p class="message" id="form-message" role="status"></p>
+          <p class="note">Demo only: no real notifications are sent and nothing leaves this browser.</p>
+        </form>
+
+        <div class="confirmation" id="confirmation" role="status" hidden></div>
+      </section>
+
+      <!-- CHECK STATUS: the customer types the queue number -->
+      <section class="section box" id="check-status">
+        <h2>Check your queue status</h2>
+        <p>Enter your queue number to see your status.</p>
+        <form id="status-form" novalidate>
+          <label for="status-number">Queue number</label>
+          <div class="search-row">
+            <input id="status-number" type="text" placeholder="e.g. HW-016">
+            <button class="primary-button" type="submit">Check Status</button>
+          </div>
+        </form>
+        <p class="message" id="status-message" role="status"></p>
+      </section>
+
+      <!-- HELP and ABOUT -->
+      <section class="section" id="help">
+        <h2>Help &amp; About</h2>
+        <h3>How to use (customers)</h3>
+        <ol>
+          <li>Choose a service in <a href="#services">Services</a> (or in the form).</li>
+          <li>Fill in the <a href="#get-queue">form</a> and select <strong>Join the Queue</strong>.</li>
+          <li>Write down or print your queue number.</li>
+          <li>Use <a href="#check-status">Check Status</a> with your queue number to see if you are waiting, being served, or done.</li>
+        </ol>
+        <h3>For clinic staff</h3>
+        <p>Select <strong>Admin Login</strong> in the menu. After logging in, the admin panel lets staff edit, update, cancel, delete, search, and filter the queue records.</p>
+        <h3>About</h3>
+        <p>Hopewell Clinic Queue System is a front-end project made with HTML, CSS, and JavaScript. Records are saved in this browser using local storage. It does not connect to a clinic database, and notifications and wait times are simulated.</p>
+      </section>
+    </main>
+
+    <footer>© 2026 Hopewell Clinic · Queue System Prototype · Fictional data only</footer>
+  </div>
+
+  <!-- ============ ADMIN LOGIN ============ -->
+  <div id="login-view" hidden>
+    <main>
+      <section class="box login-box">
+        <h1>Admin Login</h1>
+        <p>For clinic staff only.</p>
+        <form id="login-form" novalidate>
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" placeholder="Enter your admin email">
+          <p class="field-error" id="err-email"></p>
+
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter your password">
+          <p class="field-error" id="err-password"></p>
+
+          <div class="form-buttons">
+            <button class="primary-button" type="submit">Log in</button>
+            <button class="small-button" id="back-button" type="button">Back to customer page</button>
+          </div>
+          <p class="message" id="login-message" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ ADMIN INTERFACE (only after login) ============ -->
+  <div id="admin-view" hidden>
+    <header class="topbar admin-bar">
+      <div class="brand">
+        <span class="brand-mark">+</span>
+        <span><strong>Hopewell Clinic</strong><small>Admin Panel</small></span>
+      </div>
+      <button class="small-button" id="logout-button" type="button">Log out</button>
+    </header>
+
+    <main>
+      <!-- DASHBOARD: number of records per status -->
+      <section class="section">
+        <h2>Dashboard</h2>
+        <div class="count-grid">
+          <div class="count-card"><strong id="count-waiting">0</strong><span>Waiting</span></div>
+          <div class="count-card"><strong id="count-serving">0</strong><span>Serving</span></div>
+          <div class="count-card"><strong id="count-completed">0</strong><span>Completed</span></div>
+          <div class="count-card"><strong id="count-cancelled">0</strong><span>Cancelled</span></div>
+        </div>
+      </section>
+
+      <!-- EDIT FORM (hidden until Edit is pressed) -->
+      <section class="section box" id="edit-box" hidden>
+        <h2>Edit record <span id="edit-title"></span></h2>
+        <form id="edit-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="edit-name">Patient name</label>
+              <input id="edit-name" type="text" maxlength="60">
+              <p class="field-error" id="err-edit-name"></p>
+            </div>
+            <div class="field">
+              <label for="edit-age">Age</label>
+              <input id="edit-age" type="number">
+              <p class="field-error" id="err-edit-age"></p>
+            </div>
+            <div class="field">
+              <label for="edit-service">Clinic service</label>
+              <select id="edit-service">
+                <option value="">Choose a service</option>
+              </select>
+              <p class="field-error" id="err-edit-service"></p>
+            </div>
+          </div>
+          <div class="form-buttons">
+            <button class="primary-button" type="submit">Save Changes</button>
+            <button class="small-button" id="cancel-edit" type="button">Cancel edit</button>
+          </div>
+          <p class="message" id="edit-message" role="status"></p>
+        </form>
+      </section>
+
+      <!-- RECORDS: view, search, filter, update, cancel, delete -->
+      <section class="section box" id="records">
+        <h2>Queue records</h2>
+        <p>Search records, update the status, edit, cancel, or delete entries.</p>
+        <div class="search-row">
+          <label class="sr-only" for="search">Search by patient or queue number</label>
+          <input id="search" type="search" placeholder="Search name or queue number">
+          <label class="sr-only" for="filter">Filter by status</label>
+          <select id="filter">
+            <option value="All">All statuses</option>
+            <option>Waiting</option>
+            <option>Serving</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+        <p class="message" id="records-message" role="status"></p>
+        <table>
+          <thead>
+            <tr><th>Queue No.</th><th>Patient</th><th>Service</th><th>Joined</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="queue-list"></tbody>
+        </table>
+        <p class="empty-state" id="empty-state"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
